@@ -1,6 +1,7 @@
 const white_pieces = document.querySelectorAll('.white-pieces')[0].children;
 const black_pieces = document.querySelectorAll('.black-pieces')[0].children;
 const all_pieces = document.querySelectorAll('.piece');
+const game_board = document.getElementById('board');
 const pieceRanks = ["12.5%", "0%", "75%", "87.5%"]
 const defPieceZ = window.getComputedStyle(document.querySelector('.pieces')).getPropertyValue("z-index");
 var whiteRank = 2, blackRank = 0;
@@ -29,7 +30,6 @@ for(var i = 0; i < 16; i++) {
 }
 
 var isDown = false;
-var offset = [0, 0];
 var actPiece = null;
 var origPos = [0, 0];
 
@@ -37,12 +37,11 @@ function mousedown(event) {
     isDown = true;
     actPiece = event.currentTarget;
     // offset = [actPiece.offsetLeft - event.clientX, actPiece.offsetTop - event.clientY];
-    offset = [actPiece.offsetLeft - event.clientX, actPiece.offsetTop - event.clientY];
     origPos = [actPiece.style.left, actPiece.style.top];
-    document.addEventListener("mousemove", movePiece, true);
-    actPiece.style.left = (event.clientX - (actPiece.offsetWidth/2)) + "px";
-    actPiece.style.top = (event.clientY - (actPiece.offsetHeight/2)) + "px";
+    actPiece.style.left = (event.clientX - game_board.offsetLeft - (actPiece.offsetWidth/2)) + "px";
+    actPiece.style.top = (event.clientY - game_board.offsetTop - (actPiece.offsetHeight/2)) + "px";
     actPiece.style.zIndex = defPieceZ + 1;
+    document.addEventListener("mousemove", movePiece, true);
 }
 
 function mouseup(event) {
@@ -57,8 +56,8 @@ function mouseup(event) {
 function movePiece(event) {
     event.preventDefault();
     if(isDown) {
-        actPiece.style.left = (event.clientX - (actPiece.offsetWidth/2)) + "px";
-        actPiece.style.top = (event.clientY - (actPiece.offsetHeight/2)) + "px";
+        actPiece.style.left = (event.clientX - game_board.offsetLeft - (actPiece.offsetWidth/2)) + "px";
+        actPiece.style.top = (event.clientY - game_board.offsetTop - (actPiece.offsetHeight/2)) + "px";
     }
 }
 

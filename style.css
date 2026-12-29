@@ -23,11 +23,17 @@ body {
     margin: 0;
     padding: 0;
     background-color: #e8e8e8;
+    text-align: center;
+}
+
+h1 {
+    font: bold 3em "Helvetica";
 }
 
 #game {
     height: 75vh;
     width: 75vh;
+    margin: auto;
 }
 
 .pieces,
